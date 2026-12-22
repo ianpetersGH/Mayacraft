@@ -1,0 +1,15 @@
+{
+  "title": "Green Creeper Statue",
+  "summary": "A blocky mottled green creeper with four feet and a black face.",
+  "size_class": "small",
+  "footprint": {"w": 24, "d": 24, "h": 32},
+  "basemap": "grass",
+  "scale": "An eight-block square head above a twelve-block tall body and four feet.",
+  "orientation": "Black face on the south side, visible from the isometric preview camera.",
+  "components": [
+    {"name": "creeper", "how": "Compose head, body and four feet from green boxes, add leaf-green mottling and a black pixel face.", "materials": ["green_concrete", "oak_leaves", "black_concrete"]}
+  ],
+  "palette": ["green_concrete", "oak_leaves", "black_concrete"],
+  "spawn": {"x": 12, "z": 23, "facing": "north"},
+  "notes": "Hand-written offline creeper replay; oak leaves provide lighter green mottling until lime concrete is added to the palette. Live model quality has not been evaluated."
+}

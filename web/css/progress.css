@@ -1,0 +1,66 @@
+/* Progress screen styles; shared design tokens come from style.css. */
+.screen-progress .progress-steps {
+  list-style: none;
+  margin: var(--space-4) 0;
+  padding: 0;
+}
+
+.screen-progress .progress-steps li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+  overflow-wrap: anywhere;
+}
+
+.screen-progress .progress-marker {
+  min-width: 6em;
+  font-weight: 700;
+  color: var(--color-muted);
+}
+
+.screen-progress [data-state="active"] {
+  border-color: var(--color-primary);
+}
+
+.screen-progress [data-state="active"] .progress-marker,
+.screen-progress [data-state="done"] .progress-marker {
+  color: var(--color-primary);
+}
+
+.screen-progress [data-state="failed"],
+.screen-progress [data-state="failed"] .progress-marker {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.screen-progress .progress-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: var(--space-4) 0;
+  border-radius: var(--radius-large);
+}
+
+.screen-progress details {
+  margin-top: var(--space-4);
+  padding: var(--space-3);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+}
+
+.screen-progress summary {
+  min-height: var(--touch-target);
+  padding: var(--space-2);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.screen-progress #events {
+  overflow-wrap: anywhere;
+}

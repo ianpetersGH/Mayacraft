@@ -1,0 +1,94 @@
+[project]
+name = "mayacraft"
+version = "0.0.0"
+description = "Turns a child's sentence into a Minecraft Bedrock world."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "numpy",
+    "pillow",
+    "pyyaml",
+    "uvicorn",
+]
+
+[project.scripts]
+mayacraft = "mayacraft.cli.main:main"
+
+[dependency-groups]
+dev = [
+    "import-linter",
+    "pytest",
+    "ruff",
+]
+
+[build-system]
+requires = ["uv_build>=0.8,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "mayacraft"
+module-root = ""
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# Markdown (docs, prompts) is quoted verbatim; ruff must not reformat its code blocks.
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "C90"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+markers = [
+    "codex: calls the live Codex CLI (run on the home server, `make live`)",
+    "bds: starts a live Bedrock Dedicated Server (run on the home server, `make live`)",
+    "ui: drives the web UI in a browser (playwright)",
+    "exporter: needs the Go exporter binary (mayacraft-export)",
+]
+
+# Import rules (AGENTS.md, Layer rules). A layer imports only from lower layers.
+[tool.importlinter]
+root_package = "mayacraft"
+
+[[tool.importlinter.contracts]]
+name = "Layers (AGENTS.md)"
+type = "layers"
+containers = ["mayacraft"]
+layers = [
+    "api : cli : evals",
+    "jobs",
+    "pipeline",
+    "render : world : providers : server",
+    "sdk",
+    "models : config : paths : palette : errors",
+]
+
+# Within layer 2, providers and server import only from layer 0.
+[[tool.importlinter.contracts]]
+name = "providers import only layer 0"
+type = "forbidden"
+source_modules = ["mayacraft.providers"]
+forbidden_modules = ["mayacraft.sdk", "mayacraft.render", "mayacraft.world", "mayacraft.server"]
+
+[[tool.importlinter.contracts]]
+name = "server imports only layer 0"
+type = "forbidden"
+source_modules = ["mayacraft.server"]
+forbidden_modules = ["mayacraft.sdk", "mayacraft.render", "mayacraft.world", "mayacraft.providers"]
+
+[[tool.importlinter.contracts]]
+name = "providers and server are independent"
+type = "independence"
+modules = ["mayacraft.providers", "mayacraft.server"]
+
+# Parts never import each other (the package __init__ may import them for discovery).
+[[tool.importlinter.contracts]]
+name = "parts are independent"
+type = "independence"
+modules = ["mayacraft.sdk.parts.*"]

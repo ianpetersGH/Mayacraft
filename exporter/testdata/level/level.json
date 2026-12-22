@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "level_name": "Pink castle",
+  "spawn": [0, -40, 0],
+  "game_type": 1,
+  "difficulty": 0,
+  "cheats": true,
+  "bonus_chest": false,
+  "starting_map": false,
+  "game_rules": {"dofiretick": false, "spawnradius": 0},
+  "generator": 2,
+  "seed": null,
+  "ground": {
+    "layers": [
+      {"name": "minecraft:bedrock", "states": {"infiniburn_bit": false}, "count": 1},
+      {"name": "minecraft:stone", "states": {}, "count": 20},
+      {"name": "minecraft:dirt", "states": {}, "count": 2},
+      {"name": "minecraft:grass_block", "states": {}, "count": 1}
+    ],
+    "biome": {"id": 1, "name": "plains"}
+  }
+}

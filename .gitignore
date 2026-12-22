@@ -1,0 +1,33 @@
+# Runtime and build output
+/data/
+/config.toml
+/build/
+evals/out/
+
+# Agent worktrees
+.worktrees/
+.claude/worktrees/
+.claude/worktrees/
+
+# Local notes and reports
+/reports/
+/research_notes/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.import_linter_cache/
+.mypy_cache/
+.DS_Store
+.claude/settings.local.json
+
+# Go build output
+/exporter/exporter
+/exporter/mayacraft-export

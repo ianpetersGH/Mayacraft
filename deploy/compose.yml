@@ -1,0 +1,32 @@
+# BDS for the native app (docs/DEPLOY.md). MAYACRAFT_DEV_DATA_DIR must be the
+# app's [app] data_dir (an existing absolute path), MAYACRAFT_DEV_CONTAINER its [server] container.
+# Run `mayacraft init` first so worlds/active exists. Set MAYACRAFT_BDS_EULA=TRUE only after
+# accepting the Minecraft EULA. Bump VERSION with Dragonfly only (AGENTS.md, Version pins).
+# Keep ALLOW_CHEATS unset: Mayacraft applies the world's toggle at managed startup.
+# Existing containers with this env also work: changesetting runs after the entrypoint.
+name: mayacraft-dev
+services:
+  bedrock:
+    image: itzg/minecraft-bedrock-server
+    container_name: '${MAYACRAFT_DEV_CONTAINER:-mayacraft-dev-bedrock}'
+    environment:
+      EULA: '${MAYACRAFT_BDS_EULA:-FALSE}'
+      VERSION: '1.26.60.6'
+      LEVEL_NAME: active
+      GAMEMODE: creative
+      DIFFICULTY: peaceful
+      DEFAULT_PLAYER_PERMISSION_LEVEL: member
+      SERVER_NAME: Home
+      ONLINE_MODE: 'true'
+      SERVER_PORT: '19133'
+      SERVER_PORT_V6: '19134'
+    ports: ['19133:19133/tcp', '19133:19133/udp']
+    volumes:
+      - type: bind
+        source: '${MAYACRAFT_DEV_DATA_DIR:-../data/dev}'
+        target: /data
+        bind:
+          create_host_path: false
+    stdin_open: true
+    tty: true
+    restart: unless-stopped

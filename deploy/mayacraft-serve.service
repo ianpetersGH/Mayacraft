@@ -1,0 +1,21 @@
+# User unit for `mayacraft serve` on the home server (docs/DEPLOY.md).
+# Needs `sudo loginctl enable-linger mayacraft` once, so it runs without a login. Install:
+#   mkdir -p ~/.config/systemd/user && cp deploy/mayacraft-serve.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now mayacraft-serve
+# After editing this file, copy it again and run `systemctl --user daemon-reload`.
+# Logs: journalctl --user -u mayacraft-serve -f
+[Unit]
+Description=Mayacraft web app (kid page and API on :8787)
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/mayacraft
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/local/bin/uv run mayacraft serve
+# A planned stop or restart (SIGTERM) exits 143; count it as clean, not as a failure.
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

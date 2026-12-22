@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "width": 4,
+  "height": 4,
+  "depth": 4,
+  "y_offset": 16,
+  "origin": [
+    -2,
+    -40,
+    -2
+  ],
+  "basemap": "grass",
+  "ground": {
+    "layers": [
+      {
+        "name": "minecraft:bedrock",
+        "states": {
+          "infiniburn_bit": false
+        },
+        "count": 1
+      },
+      {
+        "name": "minecraft:stone",
+        "states": {},
+        "count": 20
+      },
+      {
+        "name": "minecraft:dirt",
+        "states": {},
+        "count": 2
+      },
+      {
+        "name": "minecraft:grass_block",
+        "states": {},
+        "count": 1
+      }
+    ],
+    "biome": {
+      "id": 1,
+      "name": "plains"
+    }
+  },
+  "palette": [
+    null,
+    {
+      "id": "stone",
+      "name": "minecraft:stone",
+      "states": {}
+    },
+    {
+      "id": "oak_log[axis=x]",
+      "name": "minecraft:oak_log",
+      "states": {
+        "pillar_axis": "x"
+      }
+    },
+    {
+      "id": "oak_stairs[facing=north,half=bottom]",
+      "name": "minecraft:oak_stairs",
+      "states": {
+        "minecraft:corner": "none",
+        "upside_down_bit": false,
+        "weirdo_direction": 3
+      }
+    },
+    {
+      "id": "air",
+      "name": "minecraft:air",
+      "states": {}
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+/* Completion screen; shared tokens live in style.css. */
+.screen-done h1,
+.screen-done p {
+  overflow-wrap: anywhere;
+}
+
+.screen-done img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+}
+
+.screen-done .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.screen-done .actions button {
+  flex: 1 1 240px;
+  margin: 0;
+}

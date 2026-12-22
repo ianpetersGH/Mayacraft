@@ -1,0 +1,43 @@
+/* New world screen: the form screen's large choices, plus the More options panel. */
+
+.screen-newworld details {
+  padding: var(--space-3);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-large);
+}
+
+.screen-newworld summary {
+  min-height: var(--touch-target);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.screen-newworld details .choices {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  margin-bottom: var(--space-3);
+}
+
+.screen-newworld #make-button,
+.screen-newworld #back-button,
+.screen-newworld #worlds-button {
+  width: 100%;
+}
+
+.screen-newworld #error {
+  overflow-wrap: anywhere;
+  color: var(--color-danger);
+}
+
+.screen-newworld #seed-shown {
+  font-size: var(--font-size-large);
+  overflow-wrap: anywhere;
+}
+
+.screen-newworld #world-map:not([hidden]) {
+  display: block;
+  width: 100%;
+  max-width: 512px;
+  margin: 0 auto var(--space-3);
+  border-radius: var(--radius-large);
+  image-rendering: pixelated;
+}

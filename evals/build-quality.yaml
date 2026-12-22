@@ -1,0 +1,71 @@
+# Eight local review cases; commands and limits in docs/BUILD_QUALITY.md.
+prompts:
+- id: grounded-barn
+  tier: 1
+  text: A small red barn with a white door, a glowing lantern, and two trees.
+  size: small
+  look_for:
+  - Foundations and trees touch existing ground; no extra 24-block elevation
+  - Barn, white door detail, lantern and two trees remain recognizable
+- id: walk-in-barn
+  tier: 2
+  text: A small red barn with a white door that I can open and walk through. Put a bed inside.
+  size: small
+  look_for:
+  - Grounded barn with a continuous two-block-high route from spawn to inside
+  - Real door and matching bed halves; no filled wall behind the door
+  - Solid threshold under the lower door half and solid support under both bed halves
+- id: cozy-cottage
+  tier: 2
+  text: A little cottage I can live in with a pink bed, a chest, and a ladder to a loft.
+  size: small
+  look_for:
+  - Reachable real pink bed and chest
+  - Supported ladder connects floors through a clear opening
+  - Every ladder rung has a backing block; landing and loft have two clear blocks above the
+    floor
+  - Lights have the correct support and do not obstruct furniture
+- id: igloo
+  tier: 1
+  text: an igloo
+  size: small
+  ground: snow
+  look_for:
+  - Snow-block dome with a short entrance tunnel
+  - Hollow inside with room to stand; ice or glass window optional
+  - Sits on the snow ground, not buried or floating
+- id: pink-house
+  tier: 1
+  text: a pink house
+  size: small
+  look_for:
+  - Pink is the dominant wall colour; the roof is a different material
+  - Door opening 1 wide and 2 tall, windows, hollow walkable interior
+  - Front door faces the spawn point
+- id: lighthouse
+  tier: 2
+  text: a lighthouse on a little island
+  ground: water
+  look_for:
+  - Island of sand and stone rising above the water surface
+  - Tall round tower with red and white stripes
+  - A light at the top (glowstone or sea lantern) inside glass
+- id: pirate-ship
+  tier: 2
+  text: a pirate ship with black sails
+  size: big
+  ground: water
+  look_for:
+  - 'Hull sits in the water at a waterline: not floating above it, not sunk'
+  - Inside of the hull is dry (air, not water)
+  - Dark wood hull, masts with black wool sails, a crow's nest, cannons along the sides
+- id: underwater-base
+  tier: 3
+  text: An underwater base with a big glass dome, a tunnel to a second smaller dome, and coral
+    all around it.
+  size: big
+  ground: water
+  look_for:
+  - Two glass domes on the sea floor, dry inside (air, not water)
+  - A glass tube tunnel connects them; sea lanterns for light
+  - Coral around the outside, in the water so it stays alive

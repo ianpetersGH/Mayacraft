@@ -1,0 +1,26 @@
+# Runs every gate (`make check`) on pull requests and pushes to main.
+# The job id `check` is the required status check on main: keep the id and add no `name:`.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+      - if: hashFiles('exporter/go.mod') != ''
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: exporter/go.mod
+      - run: uv sync
+      - run: make check

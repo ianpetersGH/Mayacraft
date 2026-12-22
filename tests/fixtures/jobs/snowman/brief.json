@@ -1,0 +1,16 @@
+{
+  "title": "Snowman Friend",
+  "summary": "A smiling snowman with a carrot nose and a tall black hat.",
+  "size_class": "small",
+  "footprint": {"w": 20, "d": 20, "h": 22},
+  "basemap": "snow",
+  "scale": "Three stacked snowballs on a snowy square",
+  "orientation": "The face looks north toward the spawn",
+  "components": [
+    {"name": "snowballs", "how": "Stack three touching spheres on a snow pad", "materials": ["snow_block"]},
+    {"name": "face and hat", "how": "Add black eyes, a carrot nose and a black top hat", "materials": ["black_concrete", "orange_concrete"]}
+  ],
+  "palette": ["snow_block", "black_concrete", "orange_concrete"],
+  "spawn": {"x": 10, "z": 2, "facing": "south"},
+  "notes": "Keep every snowball and the hat inside the small footprint."
+}

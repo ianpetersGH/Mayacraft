@@ -1,0 +1,34 @@
+{
+  "title": "a garden with a blue clubhouse and a fountain and two big trees",
+  "summary": "A cheerful garden with a blue clubhouse at the back, a round fountain in the middle, two oak trees, colourful flower beds and benches.",
+  "size_class": "medium",
+  "footprint": {"w": 40, "d": 34, "h": 18},
+  "basemap": "grass",
+  "scale": "player",
+  "orientation": "The clubhouse door faces south toward the fountain and entrance.",
+  "components": [
+    {
+      "name": "blue clubhouse",
+      "how": "Stamp an eleven-by-nine one-storey house with a blue wall and oak gable roof, rotated to face the garden. Preserve its carved interior and doorway.",
+      "materials": ["blue_concrete", "oak_planks", "glass"]
+    },
+    {
+      "name": "round fountain",
+      "how": "Stamp a radius-three fountain on a circular stone plaza. Its stone basin and lined spout contain the water.",
+      "materials": ["stone_bricks", "water"]
+    },
+    {
+      "name": "two big trees",
+      "how": "Stamp two nine-block oak trees beside the clubhouse, leaving room for their seven-by-seven canopies.",
+      "materials": ["oak_log[axis=y]", "oak_leaves"]
+    },
+    {
+      "name": "garden details",
+      "how": "Use primitive boxes and discs for a connected path, raised flower beds, wooden benches and a low fence with a south entrance.",
+      "materials": ["grass_block", "stone_bricks", "oak_planks", "oak_fence", "poppy", "dandelion", "cornflower"]
+    }
+  ],
+  "palette": ["grass_block", "stone", "stone_bricks", "blue_concrete", "oak_planks", "glass", "oak_log[axis=y]", "oak_leaves", "oak_fence", "water", "poppy", "dandelion", "cornflower"],
+  "spawn": {"x": 20, "z": 32, "facing": "north"},
+  "notes": "The fountain is decorative contained water. Every flower sits on grass; no entities or block-entity furniture are needed."
+}

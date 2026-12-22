@@ -1,0 +1,18 @@
+{
+  "title": "make a village with six colorful cottages around a fountain and a little lookout tower and a tree hill",
+  "summary": "Lantern Green is a walkable village of six small cottages facing a fountain plaza, with lamps, a lookout, an entrance gate, and an orchard on a terraced hill.",
+  "size_class": "big",
+  "footprint": {"w": 72, "d": 72, "h": 32},
+  "basemap": "grass",
+  "scale": "Player scale: cottages are 9 by 9 with one four-block storey; paths are three to five blocks wide and doors have two blocks of headroom.",
+  "orientation": "The entrance is on the south edge. Cottages face inward toward the central green; the lookout stands north of the fountain.",
+  "components": [
+    {"name": "Cottage ring", "how": "Stamp six one-storey house parts at planned sites, rotating them 0, 90, 180, and 270 degrees to face the plaza. Shuffle six wall colors with the runtime seed.", "materials": ["pink_concrete", "yellow_concrete", "light_blue_concrete", "lime_concrete", "orange_concrete", "white_concrete", "spruce_planks", "dark_prismarine", "glass", "oak_planks"]},
+    {"name": "Fountain green and paths", "how": "Connect all doors with a square road-part loop, a central cross, and short spurs. Primitive discs form the plaza; a fountain part contains its water.", "materials": ["stone_bricks", "smooth_stone", "cobblestone", "water"]},
+    {"name": "Orchard hill", "how": "Stamp a small heightmap canvas in the northeast corner. Set tree-part bases from height_at at each trunk center, then pave a stepped approach.", "materials": ["grass_block", "dirt", "stone", "oak_log[axis=y]", "oak_leaves", "cherry_log[axis=y]", "cherry_leaves", "stone_bricks"]},
+    {"name": "Lookout and welcome gate", "how": "Rotate a tower doorway toward the main path and stamp an open gate at the southern entrance. Add simple lamps, benches, and colored garden blocks with primitives.", "materials": ["stone_bricks", "dark_prismarine", "oak_log[axis=y]", "oak_fence", "glowstone", "spruce_planks", "oak_planks", "moss_block", "pink_concrete"]}
+  ],
+  "palette": ["grass_block", "dirt", "stone", "stone_bricks", "smooth_stone", "cobblestone", "pink_concrete", "yellow_concrete", "light_blue_concrete", "lime_concrete", "orange_concrete", "white_concrete", "dark_prismarine", "spruce_planks", "oak_planks", "glass", "water", "oak_log[axis=y]", "oak_leaves", "cherry_log[axis=y]", "cherry_leaves", "oak_fence", "glowstone", "moss_block"],
+  "spawn": {"x": 35, "z": 69, "facing": "north"},
+  "notes": "The fountain is the only water feature and contains its water. Lamps use glowstone on posts. The example uses only the merged parts catalogue and a compact local heightmap to limit filled volume."
+}

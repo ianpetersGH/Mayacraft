@@ -1,0 +1,17 @@
+{
+  "title": "Red Flag Castle",
+  "summary": "A stone castle with four towers, a courtyard and a red flag.",
+  "size_class": "medium",
+  "footprint": {"w": 40, "d": 40, "h": 24},
+  "basemap": "grass",
+  "scale": "A courtyard castle with a central keep and four corner towers",
+  "orientation": "The entrance gate faces north toward the spawn",
+  "components": [
+    {"name": "courtyard", "how": "Build a stone floor and a hollow wall ring with a north gate", "materials": ["stone_bricks", "air"]},
+    {"name": "towers and keep", "how": "Add four round towers and a central keep with red roofs", "materials": ["stone_bricks", "red_wool"]},
+    {"name": "flag", "how": "Raise a red flag above the keep", "materials": ["oak_fence", "red_wool"]}
+  ],
+  "palette": ["stone_bricks", "air", "red_wool", "oak_fence"],
+  "spawn": {"x": 20, "z": 1, "facing": "south"},
+  "notes": "Leave space around the walls and keep all roofs within the medium height."
+}

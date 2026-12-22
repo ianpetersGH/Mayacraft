@@ -1,0 +1,11 @@
+[
+  {"id": "lantern", "bedrock": "minecraft:lantern", "states": {}, "props": {"hanging": {"state": "hanging", "values": {"false": false, "true": true}}}, "tags": ["metal", "colour:orange", "lantern", "light", "needs_support"], "color": [220, 125, 40]},
+  {"id": "soul_lantern", "bedrock": "minecraft:soul_lantern", "states": {}, "props": {"hanging": {"state": "hanging", "values": {"false": false, "true": true}}}, "tags": ["metal", "colour:cyan", "lantern", "light", "needs_support"], "color": [80, 205, 210]},
+  {"id": "sea_lantern", "bedrock": "minecraft:sea_lantern", "states": {}, "tags": ["stone", "colour:white", "solid", "light"], "color": [240, 240, 230]},
+  {"id": "shroomlight", "bedrock": "minecraft:shroomlight", "states": {}, "tags": ["natural", "colour:orange", "solid", "light"], "color": [220, 125, 40]},
+  {"id": "redstone_lamp", "bedrock": "minecraft:redstone_lamp", "states": {}, "tags": ["stone", "colour:brown", "solid", "light"], "color": [134, 96, 67]},
+  {"id": "lit_redstone_lamp", "bedrock": "minecraft:lit_redstone_lamp", "states": {}, "tags": ["stone", "colour:yellow", "solid", "light"], "color": [235, 200, 60]},
+  {"id": "end_rod", "bedrock": "minecraft:end_rod", "states": {}, "props": {"facing": {"state": "facing_direction", "values": {"up": 1, "down": 0, "north": 3, "south": 2, "west": 5, "east": 4}}}, "tags": ["stone", "colour:white", "rod", "light"], "color": [240, 240, 230]},
+  {"id": "soul_torch", "bedrock": "minecraft:soul_torch", "states": {"torch_facing_direction": "top"}, "tags": ["wood", "colour:cyan", "torch", "light", "needs_support"], "color": [80, 205, 210]},
+  {"id": "jack_o_lantern", "bedrock": "minecraft:lit_pumpkin", "states": {}, "props": {"facing": {"state": "minecraft:cardinal_direction", "values": {"north": "north", "south": "south", "west": "west", "east": "east"}}}, "tags": ["natural", "colour:orange", "solid", "light"], "color": [220, 125, 40]}
+]

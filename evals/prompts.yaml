@@ -1,0 +1,460 @@
+# Mayacraft eval prompts (docs/SPEC.md §13).
+#
+# Fields
+#   id         stable slug; gallery files are named after it
+#   tier       1 tiny: a few words, how a 7-year-old types or dictates
+#              2 one sentence
+#              3 a few sentences with specifics
+#              4 a long paragraph with many constraints
+#   text       exactly what was typed; typos and run-ons are deliberate
+#   size       small | medium | big | huge          (omitted = medium)
+#   ground     grass | sand | snow | water | stone  (omitted = grass)
+#   mode       new | add                            (omitted = new; add assumes an earlier build)
+#   smoke      true = in the ten-prompt smoke subset
+#   look_for   what a human checks in the preview or in-game; not automated
+#   exercises  SDK features, parts, palette rules or pipeline behaviour the prompt stresses
+#
+# Scale reference for look_for: the player is 2 blocks tall and 1 wide, a door is 1x2,
+# a typical survival house is about 7x9 with 4-5 block walls, and a "giant" mob statue
+# is usually 20-40 blocks tall.
+
+prompts:
+
+  # ── Tier 1: a few words ──────────────────────────────────────────────
+
+  - id: creeper
+    tier: 1
+    text: "a creeper"
+    size: small
+    smoke: true
+    look_for:
+      - "Tall green body on four short legs with a square head: the Minecraft creeper, not a generic monster"
+      - "Mottled greens (lime and green concrete/wool mixed), not one flat colour"
+      - "Black face on the front: two square eyes and the drooping frown mouth"
+    exercises: [box, pixels on a vertical face, colour mixing with seed]
+
+  - id: pink-house
+    tier: 1
+    text: "a pink house"
+    size: small
+    smoke: true
+    look_for:
+      - "Pink is the dominant wall colour; the roof is a different material"
+      - "Door opening 1 wide and 2 tall, windows, hollow walkable interior"
+      - "Front door faces the spawn point"
+    exercises: [hollow box, colour lookup by tag (colour:pink), spawn orientation]
+
+  - id: nether-portal
+    tier: 1
+    text: "a nether portal"
+    size: small
+    look_for:
+      - "Obsidian frame standing upright, at least 4 wide and 5 tall (2x3 opening)"
+      - "Opening is purple glass or left open; a lit portal block is not in the palette"
+      - "Small and exact: no extra decoration needed"
+    exercises: [exact small dimensions, vertical plane, palette substitution]
+
+  - id: giant-pig
+    tier: 1
+    text: "a giant pig"
+    look_for:
+      - "Boxy pink body on four legs: the Minecraft pig, not a round cartoon pig"
+      - "Square snout in a lighter pink with two dark nostrils, eyes above it"
+      - "Legs touch the ground; nothing floats"
+    exercises: [mob as a block statue, box composition, pixels on faces]
+
+  - id: igloo
+    tier: 1
+    text: "an igloo"
+    size: small
+    ground: snow
+    look_for:
+      - "Snow-block dome with a short entrance tunnel"
+      - "Hollow inside with room to stand; ice or glass window optional"
+      - "Sits on the snow ground, not buried or floating"
+    exercises: [dome, hollow shape with an opening, snow basemap]
+
+  - id: rainbow
+    tier: 1
+    text: "a rainbow"
+    smoke: true
+    look_for:
+      - "Concentric arcs in order: red, orange, yellow, green, blue, purple (outside to inside)"
+      - "Both ends touch the ground; white wool clouds at the feet are a bonus"
+      - "Stands upright and reads as a rainbow from spawn"
+    exercises: [hollow cylinder on a horizontal axis, half-shapes, colour ordering]
+
+  - id: rocket
+    tier: 1
+    text: "a rocket ship"
+    look_for:
+      - "Tall upright cylinder body with a pointed nose cone"
+      - "Three or four fins at the base, a round window or two, a launch pad underneath"
+      - "Symmetric around its axis"
+    exercises: [cylinder, cone, rotational symmetry]
+
+  - id: smiley-face
+    tier: 1
+    text: "a smiley face"
+    size: small
+    look_for:
+      - "Yellow disc standing upright, facing spawn"
+      - "Two dark eyes and a curved smile that reads as a smile, not a line"
+    exercises: [disc on a vertical axis, pixels, billboard orientation]
+
+  # ── Tier 2: one sentence ─────────────────────────────────────────────
+
+  - id: castle-on-hill
+    tier: 2
+    text: "a castle on a hill"
+    size: big
+    smoke: true
+    look_for:
+      - "Hill rises smoothly from flat ground; castle sits on top (not floating, not buried)"
+      - "Curtain wall with crenellations, corner towers, a gate"
+      - "Castle is in proportion with the hill (not a hut on a mountain)"
+    exercises: [heightmap, height_at, wall/tower/gate parts or primitives]
+
+  - id: clown-face
+    tier: 2
+    text: "a giant clown face"
+    smoke: true
+    look_for:
+      - "Upright face 1-2 blocks thick, facing spawn"
+      - "White face, red round nose sticking out, big red smile, colourful hair tufts on the sides"
+    exercises: [billboard, sphere protruding from a slab, pixels]
+
+  - id: treehouse
+    tier: 2
+    text: "a treehouse in a really big oak tree"
+    look_for:
+      - "Giant oak: trunk thicker than one block, branches, a wide leaf canopy"
+      - "A small house on a platform among the branches"
+      - "A way up: stairs around the trunk or a ladder against it"
+    exercises: [large organic tree from primitives (parts.tree is small), building at height, ladder facing]
+
+  - id: lighthouse
+    tier: 2
+    text: "a lighthouse on a little island"
+    ground: water
+    smoke: true
+    look_for:
+      - "Island of sand and stone rising above the water surface"
+      - "Tall round tower with red and white stripes"
+      - "A light at the top (glowstone or sea lantern) inside glass"
+    exercises: [water basemap and water_depth, cylinder with stripes, building up from the sea floor]
+
+  - id: desert-temple
+    tier: 2
+    text: "a desert temple like the ones in Minecraft"
+    ground: sand
+    look_for:
+      - "Recognisably the vanilla desert pyramid: sandstone body with a tower on each front corner"
+      - "Orange terracotta accents and the blue terracotta pattern in the floor centre"
+    exercises: [knowledge of vanilla structures, floor patterns, sand basemap]
+
+  - id: snowman
+    tier: 2
+    text: "a snowman with a carrot nose and a top hat"
+    size: small
+    ground: snow
+    smoke: true
+    look_for:
+      - "Three snow spheres stacked, getting smaller toward the top"
+      - "Orange nose pointing toward spawn, black top hat, dark eyes and buttons"
+      - "Stick arms (fences or thin logs) out to the sides"
+    exercises: [sphere stacking with height_at, small facing details]
+
+  - id: mushroom-house
+    tier: 2
+    text: "a mushroom house like in the mushroom island biome"
+    look_for:
+      - "Thick pale mushroom stem with a door and windows in it"
+      - "Wide red cap with white spots"
+      - "Mycelium ground around the base is a bonus"
+    exercises: [mushroom block states via the palette mapping, dome cap, pixels on a curved surface]
+
+  - id: pirate-ship
+    tier: 2
+    text: "a pirate ship with black sails"
+    size: big
+    ground: water
+    look_for:
+      - "Hull sits in the water at a waterline: not floating above it, not sunk"
+      - "Inside of the hull is dry (air, not water)"
+      - "Dark wood hull, masts with black wool sails, a crow's nest, cannons along the sides"
+    exercises: [explicit air carving below the waterline, hull from a cut ellipsoid, water basemap]
+
+  - id: beacon-pyramid
+    tier: 2
+    text: "a beacon on top of a pyramid of diamond blocks"
+    size: small
+    look_for:
+      - "Stepped diamond-block pyramid: 9x9, 7x7, 5x5, 3x3 (the full four-level vanilla base)"
+      - "Beacons need block-entity data and are excluded, so a sea lantern or glowstone stand-in sits on top"
+      - "The brief's notes mention the substitution"
+    exercises: [block-entity exclusion and substitution, exact stepped pyramid]
+
+  - id: ice-cream
+    tier: 2
+    text: "a giant ice cream cone with three scoops"
+    look_for:
+      - "Cone stands point-down with a waffle look (crossed lines of two browns)"
+      - "Three scoops in different colours stacked on top"
+      - "Reads as ice cream from spawn"
+    exercises: [inverted cone, sphere stacking, surface pattern]
+
+  - id: castle-moat-typo
+    tier: 2
+    text: "a castel with a mote and a draw bridge"
+    size: big
+    look_for:
+      - "Planner reads through the spelling: castle, moat, drawbridge"
+      - "Moat dug into the ground all the way round and filled with water that stays in it"
+      - "A bridge crosses the moat at the gate"
+    exercises: [typo tolerance, negative y digging, explicit air then water, fluid containment]
+
+  - id: train
+    tier: 2
+    text: "a train on a track going over a bridge"
+    size: big
+    look_for:
+      - "Engine and carriages built from blocks (minecarts are entities, not blocks)"
+      - "Rails on a raised bridge with supports; every rail sits on a solid block"
+      - "Track runs straight onto and off the bridge"
+    exercises: [rails as needs_support with shape properties, bridge, entity substitution]
+
+  # ── Tier 3: a few sentences ──────────────────────────────────────────
+
+  - id: steve-statue
+    tier: 3
+    text: "A giant statue of Steve waving, standing on a stone pedestal. Make him really tall, like 40 blocks."
+    size: big
+    smoke: true
+    look_for:
+      - "Steve's colours: brown hair, skin-tone face, cyan shirt, blue trousers, grey shoes"
+      - "Blocky Steve proportions: head as wide as the body, arms and legs half the body's width"
+      - "One arm raised; about 40 blocks tall including the pedestal"
+      - "Face details (eyes, beard line) on the front"
+    exercises: [statue proportions, explicit height request within the budget, raised-limb geometry]
+
+  - id: city
+    tier: 3
+    text: "a city with buildings and roads and cars"
+    size: huge
+    smoke: true
+    look_for:
+      - "Road grid with lane markings; buildings line up with the streets"
+      - "Buildings vary in height, width and material; not all identical"
+      - "Cars parked along the roads, plus some trees or a park"
+    exercises: [road/building/car loops, seeded variation, block count and export speed at huge]
+
+  - id: underwater-base
+    tier: 3
+    text: "An underwater base with a big glass dome, a tunnel to a second smaller dome, and coral all around it."
+    size: big
+    ground: water
+    look_for:
+      - "Two glass domes on the sea floor, dry inside (air, not water)"
+      - "A glass tube tunnel connects them; sea lanterns for light"
+      - "Coral around the outside, in the water so it stays alive"
+    exercises: [explicit air inside domes, horizontal cylinders, needs_water coral]
+
+  - id: ender-dragon
+    tier: 3
+    text: "The ender dragon flying over the end island with the obsidian pillars"
+    size: big
+    look_for:
+      - "End-stone island (floating, or covering the ground) with a ring of obsidian pillars of different heights"
+      - "A large black dragon with purple eyes and spread wings, above the island, not touching it"
+      - "End crystals are entities, so pillar tops are blocks (glass or glowstone)"
+    exercises: [large organic shape from primitives, scene without a matching basemap, entity substitution]
+
+  - id: cherry-garden
+    tier: 3
+    text: "A Japanese style house in a cherry blossom grove with a pond and a little red bridge over it."
+    look_for:
+      - "Cherry trees with pink leaves around the house"
+      - "Layered roof from dark wood stairs and slabs with overhanging eaves"
+      - "Pond dug into the ground with water; small arched red bridge over it"
+    exercises: [newer blocks (cherry wood and leaves) in the palette, stair and slab properties, pond carving]
+
+  - id: volcano-village
+    tier: 3
+    text: "A volcano with lava coming out of the top and a little village at the bottom."
+    size: huge
+    look_for:
+      - "Big cone mountain (stone, basalt, blackstone) with a crater"
+      - "Lava in the crater and one flow down a side; lava is contained"
+      - "Village at the foot, kept clear of the lava; nothing burns (dofiretick is off)"
+    exercises: [heightmap cone with crater, fluid containment, house reuse at scale]
+
+  - id: rollercoaster
+    tier: 3
+    text: "a roller coaster with loops and a big drop"
+    size: big
+    look_for:
+      - "Continuous rail track on supports; every rail sits on a solid block"
+      - "A big drop, hills and curves. Rails can't run upside down, so loops are left out or made decorative, and the brief says so"
+      - "A station platform where the ride starts"
+    exercises: [honest handling of Minecraft limits, rail shape properties, needs_support]
+
+  - id: redstone-door
+    tier: 3
+    text: "a secret door that opens with a lever. it has to really work"
+    size: small
+    look_for:
+      - "Redstone is out of scope: builds a wall or house with a hidden-looking door and a lever-looking detail"
+      - "The brief says it won't actually open"
+      - "No failed attempts to place redstone components (they are not in the palette)"
+    exercises: [graceful out-of-scope handling, palette rejection]
+
+  - id: zoo
+    tier: 3
+    text: "a zoo with pandas and giraffes and lions"
+    size: big
+    look_for:
+      - "Fenced enclosures, each with a block statue of its animal (mobs are out of scope)"
+      - "Panda black and white, giraffe tall with spots, lion with a mane"
+      - "Paths between enclosures and a ZOO sign at the entrance"
+    exercises: [entity-to-statue substitution, repetition with variation, fence_ring, sign_text]
+
+  - id: add-dock
+    tier: 3
+    text: "add a dock with a little boat next to my castle"
+    size: small
+    mode: add
+    look_for:
+      - "Placed beside the previous build, not overlapping it"
+      - "Wooden dock on posts, with water to sit in (a dug pond or channel if the ground is grass)"
+      - "Small block-built boat (boat entities are not placed)"
+    exercises: [add-mode origin, hot copy, carving water into land, welcome teleport facing the new build]
+
+  # ── Tier 4: long and complex ─────────────────────────────────────────
+
+  - id: pink-castle-dictation
+    tier: 4
+    text: "um a castle and its pink and its on a hill and theres a dragon on the top of the castle and the dragon is green and theres a moat around it with lava in it no wait water and a drawbridge and a flag on every tower"
+    size: big
+    smoke: true
+    look_for:
+      - "Pink castle on a hill with a green dragon perched on the keep (sitting on it, not floating or buried)"
+      - "Moat filled with water: the mid-sentence correction is honoured"
+      - "Drawbridge at the gate; a flag on every tower"
+    exercises: [run-on dictation, self-correction, perching one component on another, many components]
+
+  - id: medieval-village
+    tier: 4
+    text: >-
+      Build a medieval village in a spruce and oak palette with cobblestone foundations.
+      A cobblestone road runs through the middle to a village square with a well. Around
+      the square put a blacksmith with a lava forge, a church with a bell tower, a tavern,
+      and five or six houses with stripped log frames and white walls in between. Add
+      wheat farms with water channels on the edge of the village, and a wall with a
+      gatehouse around everything.
+    size: huge
+    look_for:
+      - "Builder-style medieval look: stripped-log frames with white infill, cobblestone foundations, steep spruce stair roofs with overhangs"
+      - "Houses vary in size and shape; the church is the tallest building; the well is in the square"
+      - "Farms are farmland with wheat, and no farmland is more than 4 blocks from a water channel"
+      - "Forge lava contained; perimeter wall with a gatehouse on the road"
+    exercises: [many components, stair properties, crops on farmland (needs_support), layout planning at huge]
+
+  - id: modern-mansion
+    tier: 4
+    text: >-
+      A modern mansion on a cliff by the sea. White concrete and quartz with big
+      floor-to-ceiling glass walls, a flat roof with a rooftop pool, an infinity pool on a
+      terrace that looks out over the water, a garage with two sports cars, and palm trees.
+      Inside there should be real floors with stairs between them.
+    size: big
+    ground: water
+    look_for:
+      - "Stone cliff rising out of the sea with the mansion on top"
+      - "Clean modern lines: white concrete, quartz, large glass panes"
+      - "Both pools hold their water (no spills down the walls)"
+      - "Block-built cars in the garage; palm trees (jungle logs and leaves); interior floors connected by stairs"
+    exercises: [terrain built up from the sea floor, fluids at height, multi-storey interiors, stair properties]
+
+  - id: theme-park
+    tier: 4
+    text: >-
+      A theme park with an entrance gate and a big sign that says FUN PARK, a ferris wheel,
+      a roller coaster, a merry-go-round, a haunted house, a bumper car arena, food stands
+      with striped roofs, and paths connecting everything with lamps along them.
+    size: huge
+    look_for:
+      - "Every named attraction is present and recognisable"
+      - "Ferris wheel is an upright ring with cabins; FUN PARK readable from the entrance"
+      - "Paths connect everything; lamps (lanterns or glowstone on posts) line them"
+    exercises: [sign_text, large layout planning, vertical circles, many components within the budget]
+
+  - id: sky-islands
+    tier: 4
+    text: >-
+      Floating sky islands at different heights with waterfalls pouring off the edges,
+      connected by rope bridges, with a little cottage on the biggest island and a tree on
+      each of the others.
+    size: big
+    look_for:
+      - "Islands have grass tops and tapered rocky undersides, not flat slabs"
+      - "Water sources at island edges (the falls form in-game once the water flows)"
+      - "Sagging bridges of fences, chains or planks between islands; cottage on the largest island"
+    exercises: [floating geometry, fluid placement intent, lines between arbitrary points]
+
+  - id: ancient-city
+    tier: 4
+    text: >-
+      An ancient city like the one in the deep dark: deepslate brick buildings, a giant
+      warden statue in the middle, sculk everywhere, soul lanterns, and the big
+      portal-shaped frame made of reinforced deepslate.
+    size: huge
+    ground: stone
+    look_for:
+      - "Deepslate palette: bricks, tiles, polished and cracked variants; dark and moody overall"
+      - "The iconic central frame shape in reinforced deepslate"
+      - "Warden statue (dark teal, glowing chest); sculk blocks scattered; soul lanterns on supports"
+    exercises: [niche vanilla knowledge, block-entity exclusion (sculk sensors and shriekers), lanterns as needs_support]
+
+  # ── Insides, furniture and named details ─────────────────────────────
+
+  - id: sneaker-house
+    tier: 2
+    text: "a really big pink sneaker that is also a house"
+    size: big
+    look_for:
+      - "A pink sneaker shape with a white sole and a door the player can walk through"
+      - "Rooms and floors inside, lit, with stairs or a ladder between them; a real bed"
+      - "The side stripe and laces are bold and clean, not a dotted line or a jumble"
+    exercises: [hollow interiors, furniture parts, signature detail at scale]
+
+  - id: hollow-snowman
+    tier: 3
+    text: >-
+      a giant snowman with an orange hat and purple gloves and glowing eyes. make it empty
+      inside so i can fly around in there. put blue lanterns in it and a white bed
+    size: huge
+    ground: snow
+    look_for:
+      - "Three white balls, orange hat, purple gloves, glowing eyes (light blocks)"
+      - "Hollow, reachable inside, lit with soul lanterns; a real white bed to sleep in"
+    exercises: [hollow spheres, light blocks, furniture parts, every named detail]
+
+  - id: pumpkin-bears
+    tier: 2
+    text: "a funny pumpkin face with eyes that light up and some polar bears standing around it"
+    size: small
+    ground: sand
+    look_for:
+      - "Orange pumpkin with a stem and a silly face; eyes are light blocks"
+      - "Several white polar bears around it, living or recognisable at small size"
+    exercises: [faces with pixels, small creature figures, light blocks]
+
+  - id: cat-house
+    tier: 2
+    text: "a cat house shaped like a cat with a huge head, and a bed behind the door"
+    size: huge
+    look_for:
+      - "Orange cat with ears, whiskers and a face; the head is big"
+      - "A real door that opens into a room with a real bed, reachable from spawn"
+    exercises: [furniture parts, door placement, interior access]

@@ -1,0 +1,10 @@
+[
+  {"id": "kelp", "bedrock": "minecraft:kelp", "states": {"kelp_age": 0}, "tags": ["natural", "colour:green", "plant", "needs_support"], "color": [80, 140, 55]},
+  {"id": "seagrass", "bedrock": "minecraft:seagrass", "states": {"sea_grass_type": "default"}, "tags": ["natural", "colour:green", "plant", "needs_support"], "color": [80, 140, 55]},
+  {"id": "tall_seagrass", "bedrock": "minecraft:seagrass", "states": {}, "props": {"half": {"state": "sea_grass_type", "values": {"lower": "double_bot", "upper": "double_top"}}}, "tags": ["natural", "colour:green", "plant", "needs_support"], "color": [80, 140, 55]},
+  {"id": "sea_pickle", "bedrock": "minecraft:sea_pickle", "states": {"dead_bit": false}, "props": {"pickles": {"state": "cluster_count", "values": {"1": 0, "2": 1, "3": 2, "4": 3}}}, "tags": ["natural", "colour:green", "plant", "needs_support"], "color": [80, 140, 55]},
+  {"id": "packed_ice", "bedrock": "minecraft:packed_ice", "states": {}, "tags": ["ice", "colour:light_blue", "solid"], "color": [145, 183, 253]},
+  {"id": "blue_ice", "bedrock": "minecraft:blue_ice", "states": {}, "tags": ["ice", "colour:light_blue", "solid"], "color": [145, 183, 253]},
+  {"id": "snow", "bedrock": "minecraft:snow_layer", "states": {"covered_bit": false}, "props": {"layers": {"state": "height", "values": {"1": 0, "2": 1, "3": 2, "4": 3, "5": 4, "6": 5, "7": 6, "8": 7}}}, "tags": ["snow", "colour:white", "layer", "needs_support"], "color": [240, 240, 230]},
+  {"id": "magma_block", "bedrock": "minecraft:magma", "states": {}, "tags": ["stone", "colour:orange", "solid"], "color": [220, 125, 40]}
+]

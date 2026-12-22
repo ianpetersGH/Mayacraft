@@ -1,0 +1,29 @@
+{
+  "title": "a little turtle with a pink flower on its back",
+  "summary": "A friendly green turtle statue with four short feet, a little tail, and one big pink flower growing from its rounded shell.",
+  "size_class": "small",
+  "footprint": {"w": 22, "d": 22, "h": 14},
+  "basemap": "grass",
+  "scale": "The turtle is a small block statue, about seven blocks tall before the flower.",
+  "orientation": "The turtle's face points south toward the spawn.",
+  "components": [
+    {
+      "name": "turtle",
+      "how": "Use an ellipsoid shell and head, four paired box feet, a short line tail, and a simple face. Recolour only existing shell surface blocks for a seeded pattern.",
+      "materials": ["green_concrete", "green_terracotta", "lime_concrete", "black_concrete"]
+    },
+    {
+      "name": "pink flower",
+      "how": "Put a green stem on the shell's top using height_at, then draw five rows of pink petals with a yellow centre on the xy plane.",
+      "materials": ["green_concrete", "pink_concrete", "yellow_concrete"]
+    },
+    {
+      "name": "grass patch",
+      "how": "Draw a one-block-thick ground patch at y=-1, leaving a clear spawn just beyond the turtle's face.",
+      "materials": ["grass_block"]
+    }
+  ],
+  "palette": ["grass_block", "green_concrete", "green_terracotta", "lime_concrete", "black_concrete", "pink_concrete", "yellow_concrete"],
+  "spawn": {"x": 11, "z": 21, "facing": "north"},
+  "notes": "This is a block statue rather than a live turtle. The flower is made from solid concrete blocks, so its petals do not need plant support."
+}

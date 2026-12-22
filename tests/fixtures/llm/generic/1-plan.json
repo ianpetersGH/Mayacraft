@@ -1,0 +1,15 @@
+{
+  "title": "Generic Offline Replay",
+  "summary": "A small demonstration pavilion for pipeline plumbing, regardless of the requested subject.",
+  "size_class": "small",
+  "footprint": {"w": 24, "d": 24, "h": 24},
+  "basemap": "grass",
+  "scale": "A twelve-block wide pavilion with a ten-block tower.",
+  "orientation": "Entrance and spawn on the south side.",
+  "components": [
+    {"name": "pavilion", "how": "A stone platform, four wooden pillars and a roof with a tower.", "materials": ["cobblestone", "oak_planks", "pink_concrete"]}
+  ],
+  "palette": ["cobblestone", "oak_planks", "pink_concrete"],
+  "spawn": {"x": 12, "z": 22, "facing": "north"},
+  "notes": "Generic hand-written offline replay. This does not claim to satisfy the eval's requested subject; live quality review is pending."
+}

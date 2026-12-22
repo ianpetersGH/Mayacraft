@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "summary", "size_class", "footprint", "basemap", "scale", "orientation", "components", "palette", "spawn", "notes"],
+  "properties": {
+    "title": {"type": "string"},
+    "summary": {"type": "string"},
+    "size_class": {"type": "string"},
+    "footprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["w", "d", "h"],
+      "properties": {
+        "w": {"type": "integer"},
+        "d": {"type": "integer"},
+        "h": {"type": "integer"}
+      }
+    },
+    "basemap": {"type": "string"},
+    "scale": {"type": "string"},
+    "orientation": {"type": "string"},
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "how", "materials"],
+        "properties": {
+          "name": {"type": "string"},
+          "how": {"type": "string"},
+          "materials": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "palette": {"type": "array", "items": {"type": "string"}},
+    "spawn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "z", "facing"],
+      "properties": {
+        "x": {"type": "integer"},
+        "z": {"type": "integer"},
+        "facing": {"type": "string"}
+      }
+    },
+    "notes": {"type": ["string", "null"]}
+  }
+}

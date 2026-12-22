@@ -1,0 +1,67 @@
+/* Standalone parent panel; shared tokens live in style.css. */
+
+#admin {
+  max-width: var(--content-width-portrait);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-3);
+}
+
+#admin .panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+#admin button {
+  margin: 0;
+  font-size: var(--font-size-base);
+}
+
+#admin .parent-panel {
+  display: grid;
+  gap: var(--space-4);
+}
+
+#admin .panel-section {
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+}
+
+#admin h2 {
+  margin: 0 0 var(--space-3);
+}
+
+#admin p {
+  margin: var(--space-2) 0;
+  overflow-wrap: anywhere;
+}
+
+#admin pre {
+  max-height: 18rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: var(--space-3);
+  border-radius: var(--radius-small);
+  background: var(--color-bg);
+  font-size: 0.8rem;
+}
+
+#admin .queue-jobs {
+  list-style: none;
+  padding: 0;
+}
+
+#admin .queue-jobs li + li {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-3);
+}
+
+#admin .restart-result {
+  margin-bottom: var(--space-4);
+  overflow-wrap: anywhere;
+}

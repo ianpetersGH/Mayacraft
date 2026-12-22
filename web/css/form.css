@@ -1,0 +1,57 @@
+/* Form screen: large text choices using the shared tokens in style.css. */
+
+.screen-form label {
+  margin-top: 0;
+}
+
+.screen-form textarea {
+  min-height: calc(var(--touch-target) * 3);
+  resize: vertical;
+}
+
+.screen-form #add-hint {
+  margin-bottom: 0;
+  color: var(--color-muted);
+}
+
+.screen-form #build-button {
+  width: 100%;
+  margin-top: 0;
+}
+
+.screen-form #error {
+  overflow-wrap: anywhere;
+}
+
+.screen-form #world .choices {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.screen-form .world-choice img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: var(--radius-small);
+}
+
+.screen-form #worlds-button,
+.screen-form #new-world-button {
+  width: 100%;
+}
+
+.screen-form #sky {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.screen-form #sky button {
+  margin-top: 0;
+}
+
+.screen-form #sky-status {
+  grid-column: 1 / -1;
+  margin: 0;
+  text-align: center;
+}
