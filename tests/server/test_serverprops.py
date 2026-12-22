@@ -101,6 +101,33 @@ def test_shared_start_reapplies_both_values_after_entrypoint_and_readiness(setup
         assert calls.index(("start", controller.container)) < len(calls) - 1
 
 
+@pytest.mark.parametrize("failure", ["start", "stopped", "log timeout", "console", "unconfirmed"])
+def test_failed_start_does_not_leave_status_stuck_at_starting(setup, monkeypatch, failure):
+    _, controller = setup
+    broken = True
+
+    def run(*args, **kwargs):
+        if broken and failure == "start" and args[0] == "start":
+            raise RuntimeError("docker start failed")
+        if args[0] == "inspect":
+            stopped = broken and failure == "stopped"
+            return json.dumps({"Status": "exited" if stopped else "running", "StartedAt": "new"})
+        if args[0] == "logs":
+            if broken and failure == "log timeout":
+                raise subprocess.TimeoutExpired("docker", 1)
+            return "Server started.\n"
+        if broken and failure == "console" and args[0] == "exec":
+            raise RuntimeError("console unavailable")
+        return "1000:1000\n" if "stat" in args else ""
+
+    monkeypatch.setattr(controller, "_run", run)
+    with pytest.raises((RuntimeError, TimeoutError)):
+        controller.start()
+        controller.wait_ready(0.02)
+    broken = False
+    assert controller.status() == "running"
+
+
 def test_command_must_be_acknowledged_not_just_delivered(setup, monkeypatch):
     _, controller = setup
     monkeypatch.setattr(controller, "_exec_console", lambda *a, **k: None)

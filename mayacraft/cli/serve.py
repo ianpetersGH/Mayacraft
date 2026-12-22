@@ -26,7 +26,8 @@ def _serve(args, config) -> int:
         controller = DockerController(config)
         worker = queue.BuildQueue(store, bus, config=config, controller=controller)
         try:
-            startup.reconcile(config, store, bus, controller=controller)
+            for action in startup.reconcile(config, store, bus, controller=controller):
+                print(f"startup: {action}", flush=True)
             startup.init_data(config)
             controller.welcome.watch()
             worker.start()

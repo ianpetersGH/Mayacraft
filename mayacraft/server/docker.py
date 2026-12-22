@@ -108,8 +108,9 @@ class DockerController:
             self.welcome.reset()
             self._ready_started_at = None
             self._console_identity = None
-            self._start_cheats = serverprops.active_cheats(self.config.app.data_dir)
+            cheats = serverprops.active_cheats(self.config.app.data_dir)
             self._run("start", self.container)
+            self._start_cheats = cheats  # pending only once Docker accepted the start
 
     def wait_ready(self, timeout_s: float = 120) -> None:
         """Wait for fresh startup logs; timeout raises TimeoutError. Example: `c.wait_ready(5)`."""
@@ -119,9 +120,10 @@ class DockerController:
                 self._wait(deadline)
                 if self._start_cheats is not None:
                     serverprops.apply_cheats(self, self._start_cheats, deadline)
-                    self._start_cheats = None
         except subprocess.TimeoutExpired as exc:
             raise TimeoutError("BDS readiness check timed out") from exc
+        finally:
+            self._start_cheats = None  # a failed check must not leave status() at "starting"
 
     def _wait(self, deadline: float) -> None:
         while time.monotonic() < deadline:
