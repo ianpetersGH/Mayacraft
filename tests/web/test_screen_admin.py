@@ -8,6 +8,7 @@ from fastapi import APIRouter
 
 from mayacraft.api import builds, health, llm, server, worlds
 from mayacraft.api.app import create_app
+from mayacraft.config import Config
 from tests import asgi
 from tests.web.node_harness import run_ok
 
@@ -59,7 +60,7 @@ def test_admin_page_has_both_stylesheets_one_live_main_and_the_module():
 def test_admin_page_is_static(monkeypatch):
     for module in (builds, health, llm, worlds, server):
         monkeypatch.setattr(module, "router", APIRouter())
-    app = create_app(object(), store=object(), bus=object(), queue=object(), web_dir=WEB)
+    app = create_app(Config(), store=object(), bus=object(), queue=object(), web_dir=WEB)
     status, headers, body = asgi.request(app, "GET", "/admin.html")
     assert status == 200
     assert headers["content-type"].startswith("text/html")

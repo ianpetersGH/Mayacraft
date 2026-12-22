@@ -6,12 +6,14 @@ from urllib.parse import urlsplit
 import anyio
 
 
-def request(app, method, path, *, json=None) -> tuple[int, dict[str, str], bytes]:
+def request(app, method, path, *, json=None, headers=None) -> tuple[int, dict[str, str], bytes]:
     """Return response status, headers and body without opening a socket.
+
+    `headers` adds request headers; a `host` there replaces the default `testserver`.
 
     Example: `request(app, "POST", "/api/builds", json={"text": "a castle"})`.
     """
-    return anyio.run(_exchange, app, method, path, json, None, None)
+    return anyio.run(_exchange, app, method, path, json, None, None, headers)
 
 
 def stream(app, path, *, max_events, timeout_s) -> list[bytes]:
@@ -24,9 +26,10 @@ def stream(app, path, *, max_events, timeout_s) -> list[bytes]:
     return anyio.run(_exchange, app, "GET", path, None, max_events, timeout_s)
 
 
-def _scope(method, path, body):
+def _scope(method, path, body, extra=None):
     url = urlsplit(path)
-    headers = [(b"host", b"testserver")]
+    named = {"host": "testserver", **(extra or {})}
+    headers = [(key.encode(), value.encode()) for key, value in named.items()]
     if body:
         headers.extend(
             [(b"content-type", b"application/json"), (b"content-length", str(len(body)).encode())]
@@ -71,7 +74,7 @@ async def _collect(messages, chunks, max_events):
     return status, headers
 
 
-async def _exchange(app, method, path, payload, max_events, timeout_s):
+async def _exchange(app, method, path, payload, max_events, timeout_s, extra=None):
     body = b"" if payload is None else jsonlib.dumps(payload).encode()
     disconnected, finished = anyio.Event(), anyio.Event()
     sent_request = False
@@ -89,7 +92,7 @@ async def _exchange(app, method, path, payload, max_events, timeout_s):
     async def run_app():
         try:
             async with sender:
-                await app(_scope(method, path, body), receive, sender.send)
+                await app(_scope(method, path, body, extra), receive, sender.send)
         finally:
             finished.set()
 

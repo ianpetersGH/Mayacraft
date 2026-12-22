@@ -6,6 +6,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
 from mayacraft.api import builds, downloads, health, llm, server, worlds
+from mayacraft.api.guard import RequestGuard
 from mayacraft.config import Config
 from mayacraft.jobs.events import EventBus
 from mayacraft.jobs.queue import BuildQueue
@@ -24,6 +25,7 @@ def create_app(
 ) -> FastAPI:
     """Create /api routes and serve web_dir (default: repo web/), with dependencies on app.state."""
     app = FastAPI()
+    app.add_middleware(RequestGuard, allowed_hosts=config.app.allowed_hosts)
     app.state.config = config
     app.state.store = store
     app.state.bus = bus

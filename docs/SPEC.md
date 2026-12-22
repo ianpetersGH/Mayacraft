@@ -896,6 +896,12 @@ active. Everything else is files in the job/world directories.
 | `GET` | `/api/health` | 200 once `worlds/active` resolves to a library world, else 503 `starting`; body reports active world, server status, disk free |
 | `GET` | `/` , `/admin.html` | static pages |
 
+There is no login, but `api/guard.py` answers 403 to requests that another website makes a home
+browser send: a change (`POST`, `PATCH`) whose `Origin` is not the address the page is served
+from, and any request for a public host name (DNS rebinding). IP addresses, names without a
+dot, and `.local`, `.lan`, `.home`, `.internal` and `.home.arpa` names always work; list others
+in `[app] allowed_hosts`. Requests without an `Origin`, such as curl's, are allowed.
+
 SSE event: `{"ts": "...", "stage": "run", "status": "progress", "message": "attempt 2/4", "data": {...}}`.
 A queued job emits `{"stage": "queue", "status": "progress", "data": {"position": 2}}` whenever
 its position changes. The last event is `{"stage": "job", "status": "done" | "failed", ...}`.
@@ -926,6 +932,7 @@ The installed command is `mayacraft.cli.main:main`.
 ```toml
 [app]
 port = 8787
+allowed_hosts = ""                # comma-separated extra host names (§10.2)
 data_dir = "./data"
 max_attempts = 3
 script_timeout_s = 120
@@ -1052,6 +1059,7 @@ mayacraft/
                       validators script_check context cheats download natural world_preview
     jobs/             queue.py events.py store.py startup.py
     api/              app.py builds.py worlds.py downloads.py server.py health.py llm.py
+                      guard.py
     cli/              main.py build.py worlds.py serve.py evals.py
     evals/            run.py budget.py gallery.py
   exporter/           go.mod go.sum main.go level.go bundle.go write.go blockentity.go

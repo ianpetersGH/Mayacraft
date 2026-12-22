@@ -7,6 +7,7 @@
 
 [app]
 port = 8787                       # web UI and API
+allowed_hosts = ""                # other names the page is opened by, e.g. "craft.example.com"
 data_dir = "./data"               # jobs/, worlds/ and mayacraft.db live here
 max_attempts = 3                  # repair attempts; total run attempts = 1 + 3
 script_timeout_s = 120            # build.py wall-clock per attempt

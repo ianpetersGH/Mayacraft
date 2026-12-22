@@ -134,7 +134,11 @@ and starts the BDS container if it is stopped. It then serves the kid page at `/
 panel at `/admin.html` and the API under `/api` on
 `[app] port` (8787). World listings read each directory's `mayacraft.json`; SQLite stores jobs.
 
-The app has no authentication: the LAN is the boundary. Open TCP 8787 to the LAN only, e.g.
+The app has no authentication: the LAN is the boundary. It refuses requests that come from other
+websites. If you open it by a public-style name such as `craft.example.com` instead of an IP
+address, set `[app] allowed_hosts = "craft.example.com"`, or every page answers 403.
+
+Open TCP 8787 to the LAN only, e.g.
 `sudo ufw allow from <lan-cidr> to any port 8787 proto tcp`. Players join the host on port
 19133. This firewall step needs a host administrator; the app account has no sudo.
 Use the actual home LAN CIDR (check `ip -brief addr`), not an assumed `/24`.

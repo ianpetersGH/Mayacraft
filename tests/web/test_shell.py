@@ -10,6 +10,7 @@ from fastapi import APIRouter
 
 from mayacraft.api import builds, health, server, worlds
 from mayacraft.api.app import create_app
+from mayacraft.config import Config
 from tests import asgi
 from tests.web import node_harness as harness
 from tests.web.node_harness import run_ok
@@ -24,7 +25,7 @@ def app(monkeypatch):
     """Serve the real web dir with empty API routers and no state."""
     for module in (builds, health, worlds, server):
         monkeypatch.setattr(module, "router", APIRouter())
-    return create_app(object(), store=object(), bus=object(), queue=object(), web_dir=WEB)
+    return create_app(Config(), store=object(), bus=object(), queue=object(), web_dir=WEB)
 
 
 @pytest.mark.parametrize(

@@ -20,9 +20,10 @@ _STAGE_EFFORTS = {"", "minimal", "low", "medium", "high", "xhigh"}
 
 @dataclass(frozen=True)
 class AppConfig:
-    """`[app]`: web port, data directory, repair attempts and script timeout."""
+    """`[app]`: web port, extra host names, data directory, repair attempts and script timeout."""
 
     port: int = 8787
+    allowed_hosts: str = ""  # comma-separated names besides IPs and home names
     data_dir: Path = Path("./data")
     max_attempts: int = 3  # repair attempts; total run attempts = 1 + max_attempts
     script_timeout_s: int = 120
