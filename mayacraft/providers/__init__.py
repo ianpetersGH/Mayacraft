@@ -18,5 +18,5 @@ def make_provider(llm: LlmConfig) -> Provider:
         return CodexCliProvider(llm.codex_cli)
     elif llm.provider == "fake":
         responses_dir = llm.fake.responses_dir
-        return FakeProvider(Path(responses_dir) if responses_dir else [])
+        return FakeProvider(Path(responses_dir) if responses_dir else [], llm.fake.delay_s)
     raise ValueError(f"unknown LLM provider {llm.provider!r} (expected codex_cli or fake)")

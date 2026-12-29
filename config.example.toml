@@ -28,6 +28,7 @@ repair_effort = ""
 
 [llm.fake]                        # provider = "fake": replays numbered response files offline
 responses_dir = ""                # e.g. "tests/fixtures/llm/tiny"
+delay_s = 0                       # seconds to pause before each reply (the demo uses 2)
 
 [world]
 exporter = "mayacraft-export"     # Go exporter binary on PATH (uv run adds .venv/bin)

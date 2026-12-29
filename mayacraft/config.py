@@ -46,6 +46,7 @@ class FakeConfig:
     """`[llm.fake]`: replay recorded responses; `responses_dir` holds numbered files."""
 
     responses_dir: str = ""
+    delay_s: int = 0  # seconds to pause before each reply, so a replay shows its progress screen
 
 
 @dataclass(frozen=True)

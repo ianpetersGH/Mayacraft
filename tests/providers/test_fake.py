@@ -34,6 +34,16 @@ def test_numeric_order_and_unnumbered_files_skipped(tmp_path: Path) -> None:
     assert load_responses(tmp_path) == ["a", "b", "c"]
 
 
+def test_delay_pauses_before_each_reply(monkeypatch) -> None:
+    naps = []
+    monkeypatch.setattr("mayacraft.providers.fake.time.sleep", naps.append)
+    fake = FakeProvider(["one", "two"], delay_s=2)
+    assert [fake.complete(MSG), fake.complete(MSG)] == ["one", "two"]
+    assert naps == [2, 2]
+    FakeProvider(["one"]).complete(MSG)
+    assert naps == [2, 2]
+
+
 def test_metadata() -> None:
     fake = FakeProvider([])
     assert fake.name == "fake"
