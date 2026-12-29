@@ -1,0 +1,18 @@
+{
+  "title": "Pink Castle on a Hill",
+  "summary": "A pink castle with four purple-roofed towers and a tall keep, on a round grassy hill with a stone path up to the gate.",
+  "size_class": "medium",
+  "footprint": {"w": 64, "d": 64, "h": 48},
+  "basemap": "grass",
+  "scale": "Player scale: the gate is three blocks wide and four high, the walls are seven blocks tall and the keep's spire is the tallest point.",
+  "orientation": "The gate and the path face south. Spawn is at the foot of the path, looking north at the castle.",
+  "components": [
+    {"name": "Hill", "how": "A heightmap raises a flat-topped round hill in the middle of the canvas; everything else reads its base from height_at.", "materials": ["grass_block", "dirt", "stone"]},
+    {"name": "Curtain wall and towers", "how": "Four pink walls with white battlements join round corner towers; each tower has a purple cone roof and a small flag.", "materials": ["pink_concrete", "white_concrete", "magenta_concrete", "purple_concrete", "glass", "oak_fence", "magenta_wool"]},
+    {"name": "Keep", "how": "A square pink keep in the courtyard with window bands, a stepped purple roof and a central spire carrying the tallest flag.", "materials": ["pink_concrete", "magenta_concrete", "white_concrete", "purple_concrete", "glass", "pink_wool"]},
+    {"name": "Gate, path and garden", "how": "Clear a gateway in the south wall, light it with glowstone, lay a stone path down the slope and plant cherry trees and tulips around the hill.", "materials": ["stone_bricks", "glowstone", "cherry_log[axis=y]", "cherry_leaves", "pink_tulip", "white_tulip"]}
+  ],
+  "palette": ["grass_block", "dirt", "stone", "pink_concrete", "white_concrete", "magenta_concrete", "purple_concrete", "glass", "stone_bricks", "glowstone", "oak_fence", "magenta_wool", "pink_wool", "cherry_log[axis=y]", "cherry_leaves", "pink_tulip", "white_tulip"],
+  "spawn": {"x": 32, "z": 62, "facing": "north"},
+  "notes": "Every size comes from the canvas, so the same script makes a smaller castle on a small canvas. A recorded example for the offline demo."
+}

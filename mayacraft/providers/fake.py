@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import time
 from pathlib import Path
 from typing import Any
 
@@ -22,14 +23,18 @@ def load_responses(directory: Path) -> list[str]:
 
 
 class FakeProvider:
-    """Replay responses or a fixture directory; record calls/efforts and raise when exhausted."""
+    """Replay responses or a fixture directory; record calls/efforts and raise when exhausted.
+
+    `delay_s` pauses before each reply, as a live model would.
+    """
 
     name = "fake"
 
-    def __init__(self, responses: list[str] | Path) -> None:
+    def __init__(self, responses: list[str] | Path, delay_s: int = 0) -> None:
         self._responses = (
             load_responses(responses) if isinstance(responses, Path) else list(responses)
         )
+        self._delay_s = delay_s
         self.calls: list[tuple[list[Message], dict[str, Any] | None]] = []
         self.reasoning_efforts: list[str | None] = []
 
@@ -47,4 +52,6 @@ class FakeProvider:
         self.reasoning_efforts.append(reasoning_effort)
         if index >= len(self._responses):
             raise ProviderError(f"fake provider exhausted after {len(self._responses)} responses")
+        if self._delay_s > 0:
+            time.sleep(self._delay_s)
         return self._responses[index]

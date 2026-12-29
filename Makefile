@@ -3,7 +3,7 @@ UV ?= uv
 FAST = not codex and not bds and not ui
 LIVE = codex or bds or ui
 
-.PHONY: check test live codemap exporter
+.PHONY: check test live codemap exporter demo
 
 ## check: every gate CI runs (the required `check` job)
 check:
@@ -30,3 +30,9 @@ codemap:
 ## exporter: build the Go binary used by the app and offline exporter tests
 exporter:
 	cd exporter && go build -o ../.venv/bin/mayacraft-export .
+
+## demo: the web app on this computer with recorded builds; no LLM, Docker or Minecraft needed
+demo:
+	$(UV) sync
+	@$(MAKE) --no-print-directory exporter
+	$(UV) run mayacraft demo
